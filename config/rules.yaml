@@ -1,0 +1,530 @@
+version: 1
+precedence:
+  - overrides
+  - merchant
+  - keyword
+  - type
+  - recurrence
+
+# Merchant regex rules (canonical_merchant is applied before matching)
+merchant_rules:
+  # Groceries & Household
+  - name: groceries_loblaws_group
+    match: { merchant_regex: '\b(loblaws|no\s*frills|real canadian superstore|rcss|zehrs|provigo|valu-mart|atlantic superstore)\b' }
+    category: Groceries & Household
+    subcategory: Groceries (Supermarkets)
+  - name: groceries_costco
+    match: { merchant_regex: '\b(costco)\b' }
+    category: Groceries & Household
+    subcategory: Wholesale Clubs
+  - name: groceries_walmart
+    match: { merchant_regex: '\b(walmart)\b' }
+    category: Groceries & Household
+    subcategory: Groceries (Supermarkets)
+  - name: groceries_metro_sobeys
+    match: { merchant_regex: '\b(metro|sobeys|iga|freshco|foodland)\b' }
+    category: Groceries & Household
+    subcategory: Groceries (Supermarkets)
+  - name: convenience
+    match: { merchant_regex: '\b(7-?eleven|circle\s*k|ontherun|macs)\b' }
+    category: Groceries & Household
+    subcategory: Convenience Stores
+  - name: pharmacy
+    match: { merchant_regex: '\b(shoppers\s*drug\s*mart|rexall|london\s*drugs|guardian)\b' }
+    category: Health & Wellness
+    subcategory: Prescriptions
+
+  # Dining & Coffee
+  - name: coffee
+    match: { merchant_regex: '\b(starbucks|tim\s*hortons|second cup|bridgehead)\b' }
+    category: Dining & Coffee
+    subcategory: Coffee Shops & Cafes
+  - name: fast_food
+    match: { merchant_regex: '\b(mcdonald''?s|burger\s*king|wendy''?s|a&w|kfc|popeyes|five guys|harvey''?s)\b' }
+    category: Dining & Coffee
+    subcategory: Fast Food
+  - name: delivery_platforms
+    match: { merchant_regex: '\b(ubereats|uber\s*eats|doordash|skip(?:the)?dishes)\b' }
+    category: Dining & Coffee
+    subcategory: Delivery Platforms
+
+  # Transportation
+  - name: fuel_major
+    match: { merchant_regex: '\b(petro\s*-?canada|esso|shell|husky|ultramar|chevron|co-op\s*fuel)\b' }
+    category: Transportation
+    subcategory: Gas & Fuel
+  - name: transit
+    match: { merchant_regex: '\b(presto|ttc|go\s*transit|metrolinx|translink|oc\s*transpo|stm|st\s*m|oct\s*[a-z0-9]+|octranspo)\b' }
+    category: Transportation
+    subcategory: Public Transit
+  - name: ride_hailing
+    match: { merchant_regex: '\b(uber\b(?!\s*eats)|lyft)\b' }
+    category: Transportation
+    subcategory: Ride Hailing
+  - name: parking
+    match: { merchant_regex: '\b(impark|parkopedia|green\s*p|park\s*plus|park\s*mobile)\b' }
+    category: Transportation
+    subcategory: Parking
+
+  # Telecom & Utilities
+  - name: mobile
+    match: { merchant_regex: '\b(rogers|bell|telus|fido|koodo|freedom\s*mobile|shaw|videotron)\b' }
+    category: Housing & Utilities
+    subcategory: Mobile Phone
+  - name: internet
+    match: { merchant_regex: '\b(teksavvy|start\s*ca|bell\s*fibe|rogers\s+ignite|shaw\s+internet|videotron)\b' }
+    category: Housing & Utilities
+    subcategory: Internet
+
+  # Subscriptions & Software
+  - name: streaming_video
+    match: { merchant_regex: '\b(netflix|disney\+|crave|prime\s*video|youtube\s*premium|paramount\+|apple\s*tv\+)\b' }
+    category: Subscriptions & Software
+    subcategory: Video Streaming
+  - name: streaming_audio
+    match: { merchant_regex: '\b(spotify|apple\s*music|tidal|audible|sirius\s*xm)\b' }
+    category: Subscriptions & Software
+    subcategory: Music & Audio
+  - name: cloud_storage
+    match: { merchant_regex: '\b(dropbox|google\s*drive|google\s*one|onedrive|icloud)\b' }
+    category: Subscriptions & Software
+    subcategory: Cloud Storage
+  - name: productivity_software
+    match: { merchant_regex: '\b(adobe|microsoft\s*365|office\s*365|notion|evernote)\b' }
+    category: Subscriptions & Software
+    subcategory: Productivity/Creative Software
+  - name: dev_tools
+    match: { merchant_regex: '\b(github|gitlab|jetbrains|digitalocean|linode|vercel|netlify|cursor|warp)\b' }
+    category: Subscriptions & Software
+    subcategory: Developer Tools
+
+  # Shopping & Retail
+  - name: online_marketplaces
+    match: { merchant_regex: '\b(amazon\.?ca?|ebay|etsy|aliexpress|temu)\b' }
+    category: Shopping & Retail
+    subcategory: Online Shopping
+  - name: electronics
+    match: { merchant_regex: '\b(best\s*buy|canada\s*computers|memory\s*express|the\s*source)\b' }
+    category: Shopping & Retail
+    subcategory: Electronics
+  - name: home_improvement
+    match: { merchant_regex: '\b(home\s*depot|rona|lowe''?s|home\s*hardware)\b' }
+    category: Shopping & Retail
+    subcategory: Home Improvement
+  - name: furniture_home_goods
+    match: { merchant_regex: '\b(ikea|structube|wayfair|leons|the\s*brick|urban\s*barn|sleep\s*country|perfectly\s*snug)\b' }
+    category: Shopping & Retail
+    subcategory: Furniture & Home Goods
+  - name: apparel
+    match: { merchant_regex: '\b(zara|h\s*&\s*m|uniqlo|gap|old\s*navy|lululemon|sport\s*chek|nike|adidas)\b' }
+    category: Shopping & Retail
+    subcategory: Apparel & Shoes
+
+  # Travel
+  - name: airlines
+    match: { merchant_regex: '\b(air\s*can\w*|westjet|porter\s*airlines|delta|united|american\s*airlines)\b' }
+    category: Travel
+    subcategory: Flights
+  - name: hotels
+    match: { merchant_regex: '\b(marriott|hilton|ihg|accor|fairmont|airbnb|booking\.?com|expedia)\b' }
+    category: Travel
+    subcategory: Lodging & Hotels
+  - name: car_rental
+    match: { merchant_regex: '\b(enterprise|avis|budget|hertz|national)\b' }
+    category: Travel
+    subcategory: Car Rental
+
+  # Government & Taxes
+  - name: government
+    match: { merchant_regex: '\b(canada\s*revenue\s*agency|cra|service\s*ontario|revenue\s*quebec)\b' }
+    category: Taxes & Government
+    subcategory: Income Tax
+
+  # Financial & Banking
+  - name: bank_fees
+    match: { merchant_regex: '\b(monthly\s*fee|service\s*fee|nsf\s*fee|overdraft|wire\s*fee|atm\s*fee)\b' }
+    category: Financial & Banking
+    subcategory: Bank Fees
+
+  # Income
+  - name: payroll_deposits
+    match: { merchant_regex: '\b(direct\s*deposit|payroll|paycheque|paycheck)\b' }
+    category: Income
+    subcategory: Salary & Wages
+
+  # Credit Card Payments
+  - name: credit_card_payment
+    match: { merchant_regex: '\b(credit\s*card\s*payment|payment\s*thank\s*you|tangerine\s*credit\s*card)\b' }
+    category: Financial & Banking
+    subcategory: Credit Card Payments
+
+  # Investment Platforms
+  - name: investment_brokerages
+    match: { merchant_regex: '\b(wealthsimple|ws\s*investments|questrade|interactive\s*brokers|ibkr|td\s*direct|rbc\s*direct)\b' }
+    category: Savings & Investing
+    subcategory: Brokerage Contributions
+
+  # Shopping & Retail
+  - name: amazon_marketplace
+    match: { merchant_regex: '\bamzn\s*mktp\b' }
+    category: Shopping & Retail
+    subcategory: Online Shopping
+
+  - name: sporting_goods
+    match: { merchant_regex: '\b(altitude\s*sports|sport\s*chek|sportmart|decathlon)\b' }
+    category: Shopping & Retail
+    subcategory: Sports & Outdoors
+
+  # Pet Supplies
+  - name: pet_stores
+    match: { merchant_regex: '\b(pet\s*valu|petsmart|petco)\b' }
+    category: Pets
+    subcategory: Pet Supplies
+
+  # Health & Wellness
+  - name: supplements
+    match: { merchant_regex: '\b(iherb|lifegenix|gnc|vitamin\s*shoppe|believe\s*supps|bulldog|well\s*ca|well\.ca)\b' }
+    category: Health & Wellness
+    subcategory: Supplements & Vitamins
+
+  - name: medical_labs
+    match: { merchant_regex: '\b(dynacare|teletest|lifelabs|lab\s*test)\b' }
+    category: Health & Wellness
+    subcategory: Medical Services & Labs
+
+  # Restaurants
+  - name: restaurants
+    match: { merchant_regex: '\b(cora|le\s*moulin|gyubee|sushi|ramen|izakaya|chez\s*lucien|oeb\s*yaletown|lexington|papa\s*spicy|wabukuro|piccolo\s*grande|happy\s*rolls|bangkok\s*bistro|edinburger|burger\s*joint|burger\s*crush)\b' }
+    category: Dining & Coffee
+    subcategory: Restaurants
+
+  - name: barbers
+    match: { merchant_regex: '\b(not\s*your\s*father|barber\s*shop|hair\s*salon)\b' }
+    category: Personal Care
+    subcategory: Hair & Beauty
+
+  - name: bars_pubs
+    match: { merchant_regex: '\b(pub|tavern|bar\s*&\s*grill)\b' }
+    category: Dining & Coffee
+    subcategory: Bars & Pubs
+
+  # Recreation
+  - name: ski_resorts
+    match: { merchant_regex: '\b(grouse\s*mountain|whistler|mont\s*tremblant|ski\s*resort)\b' }
+    category: Entertainment & Leisure
+    subcategory: Ski Resorts & Winter Sports
+
+  - name: outdoor_recreation
+    match: { merchant_regex: '\b(outdoor\s*recreation|adventure|zipline)\b' }
+    category: Entertainment & Leisure
+    subcategory: Outdoor Recreation
+
+  # Cafes
+  - name: cafes_coffee_shops
+    match: { merchant_regex: '\b(flavadaddy|cafe\s*portrait|fuwa\s*fuwa|planet\s*coffee|the\s*hub\s*market)\b' }
+    category: Dining & Coffee
+    subcategory: Coffee Shops & Cafes
+
+  # Pet Grooming
+  - name: pet_grooming
+    match: { merchant_regex: '\b(masters\s*n\s*dogs|pet\s*grooming)\b' }
+    category: Pets
+    subcategory: Grooming
+
+  # Online Pharmacy
+  - name: online_pharmacy
+    match: { merchant_regex: '\b(express\s*chemist|online\s*pharmacy)\b' }
+    category: Health & Wellness
+    subcategory: Prescriptions
+
+  # Shipping Services
+  - name: shipping_services
+    match: { merchant_regex: '\b(ups\s*web|ups\s*cod|fedex|purolator|canada\s*post|dhl\s*express)\b' }
+    category: Business Expenses
+    subcategory: Shipping & Postage
+
+  # Professional Services
+  - name: coaching_services
+    match: { merchant_regex: '\b(life\s*coaching|atomic\s*life|business\s*coaching)\b' }
+    category: Home & Services
+    subcategory: Coaching & Consulting
+
+  # EDC/Accessories
+  - name: edc_accessories
+    match: { merchant_regex: '\b(keybar)\b' }
+    category: Shopping & Retail
+    subcategory: General Retail
+
+  # AI & Productivity Software
+  - name: ai_software
+    match: { merchant_regex: '\b(claude\s*ai|openai|chatgpt)\b' }
+    category: Subscriptions & Software
+    subcategory: Productivity/Creative Software
+
+  # WordPress/Hosting
+  - name: wordpress_hosting
+    match: { merchant_regex: '\b(wp\s*heromammoth|wpengine|kinsta)\b' }
+    category: Subscriptions & Software
+    subcategory: Domains & Hosting
+
+  # PayPal Transfers
+  - name: paypal_transfers
+    match: { merchant_regex: '\b(paypal|eft\s*withdrawal\s*to\s*paypal)\b' }
+    category: Financial & Banking
+    subcategory: Payment/Transfer Out
+
+  # Whole Foods
+  - name: whole_foods
+    match: { merchant_regex: '\b(wf\s*ca\d+|whole\s*foods)\b' }
+    category: Groceries & Household
+    subcategory: Groceries (Supermarkets)
+
+  # Frozen Yogurt & Ice Cream
+  - name: frozen_desserts
+    match: { merchant_regex: '\b(menchie|menchies|froyo)\b' }
+    category: Dining & Coffee
+    subcategory: Bakeries & Desserts
+
+  # Personal Care (Additional)
+  - name: personal_care_products
+    match: { merchant_regex: '\b(fussy)\b' }
+    category: Personal Care
+    subcategory: Personal Hygiene
+
+  # Asian/International Stores
+  - name: asian_stores
+    match: { merchant_regex: '\b(axia\s*station)\b' }
+    category: Shopping & Retail
+    subcategory: General Retail
+
+  # Gaming Platforms
+  - name: gaming_platforms
+    match: { merchant_regex: '\b(steam|epic\s*games|gog)\b' }
+    category: Entertainment & Leisure
+    subcategory: Gaming
+
+  # Airport Retail
+  - name: airport_shops
+    match: { merchant_regex: '\b(hudson\s*vancouver|hudson\s*arpt|airport\s*shop)\b' }
+    category: Travel
+    subcategory: Airport & Lounges
+
+  # Fitness Equipment & Recovery
+  - name: fitness_recovery
+    match: { merchant_regex: '\b(pulsio)\b' }
+    category: Health & Wellness
+    subcategory: Fitness & Gyms
+
+  # Bank Account Fees
+  - name: compass_account
+    match: { merchant_regex: '\b(compass\s*account)\b' }
+    category: Financial & Banking
+    subcategory: Bank Fees
+
+  # Personal Care & Cosmetics
+  - name: microneedling_skincare
+    match: { merchant_regex: '\b(owndocshop|own\s*doc\s*shop)\b' }
+    category: Personal Care
+    subcategory: Cosmetics & Skincare
+
+  # Bakeries & Desserts (Additional)
+  - name: bakeries_desserts_additional
+    match: { merchant_regex: '\b(mr\s*puffs|krave\s*kulture)\b' }
+    category: Dining & Coffee
+    subcategory: Bakeries & Desserts
+
+  # Bubble Tea
+  - name: bubble_tea
+    match: { merchant_regex: '\b(the\s*alley|chatime)\b' }
+    category: Dining & Coffee
+    subcategory: Coffee Shops & Cafes
+
+  # Fast Food (Additional)
+  - name: fast_food_additional
+    match: { merchant_regex: '\b(new\s*york\s*fries)\b' }
+    category: Dining & Coffee
+    subcategory: Fast Food
+
+  # Airport Food & Retail (Additional)
+  - name: airport_food_retail
+    match: { merchant_regex: '\b(yow\s*canal\s*street|canal\s*street\s*mar)\b' }
+    category: Travel
+    subcategory: Airport & Lounges
+
+  # Candy Stores
+  - name: candy_stores
+    match: { merchant_regex: '\b(ricardo|kandy\s*korner)\b' }
+    category: Shopping & Retail
+    subcategory: General Retail
+
+  # Domain Registrars
+  - name: domain_registrars
+    match: { merchant_regex: '\b(gandi)\b' }
+    category: Subscriptions & Software
+    subcategory: Domains & Hosting
+
+  # In-Building Laundry
+  - name: building_laundry
+    match: { merchant_regex: '\b(clarence\s*street\s*ap)\b' }
+    category: Housing & Utilities
+    subcategory: Laundry
+
+  # Digital Content & Info Products
+  - name: digital_content
+    match: { merchant_regex: '\b(ahnestly)\b' }
+    category: Entertainment & Leisure
+    subcategory: Books & Comics
+
+  # Dollar Stores
+  - name: dollar_stores
+    match: { merchant_regex: '\b(dollarama|dollar\s*store|dollar\s*tree)\b' }
+    category: Shopping & Retail
+    subcategory: General Retail
+
+  # Library Services
+  - name: library_services
+    match: { merchant_regex: '\b(opl\s*bpo|ottawa\s*public\s*library)\b' }
+    category: Entertainment & Leisure
+    subcategory: Books & Comics
+
+  # Privacy & Security Tools
+  - name: privacy_tools
+    match: { merchant_regex: '\b(proton\s*ag|protonvpn|protonmail)\b' }
+    category: Subscriptions & Software
+    subcategory: Productivity/Creative Software
+
+  # Medical Supplies & Equipment
+  - name: medical_supplies
+    match: { merchant_regex: '\b(diabetes\s*express)\b' }
+    category: Health & Wellness
+    subcategory: Medical Services & Labs
+
+# Keyword rules (search over description+memo+raw_type canonicalized)
+keyword_rules:
+  - name: rent_mortgage
+    include: ["rent", "mortgage"]
+    exclude: []
+    category: Housing & Utilities
+    subcategory: Rent/Mortgage
+  - name: parking_kw
+    include: ["parking", "green p", "impark"]
+    exclude: []
+    category: Transportation
+    subcategory: Parking
+  - name: car_wash_kw
+    include: ["car wash", "autowash", "wash bay"]
+    exclude: ["dishwasher", "washroom"]
+    category: Transportation
+    subcategory: Car Wash
+  - name: donations_kw
+    include: ["donation", "canadahelps", "charity", "charitable"]
+    exclude: []
+    category: Donations & Gifts
+    subcategory: Charitable Donations
+  - name: childcare_kw
+    include: ["daycare", "childcare", "montessori", "nursery", "camp"]
+    exclude: []
+    category: Kids & Education
+    subcategory: Childcare & Daycare
+  - name: tolls_kw
+    include: ["407 etr", "toll", "bridge toll"]
+    exclude: []
+    category: Transportation
+    subcategory: Tolls
+  - name: ev_charging_kw
+    include: ["evgo", "chargepoint", "flo charging", "tesla supercharger"]
+    exclude: []
+    category: Transportation
+    subcategory: EV Charging
+  - name: line_of_credit
+    include: ["line of credit", "line of cr", "loc payment", "loc advance"]
+    exclude: []
+    category: Financial & Banking
+    subcategory: Line of Credit Payments
+  - name: loan_keywords
+    include: ["loan advance", "loan payment", "personal loan"]
+    exclude: []
+    category: Financial & Banking
+    subcategory: Loan Payments
+  - name: peer_transfers
+    include: ["e-transfer", "interac transfer"]
+    exclude: []
+    category: Financial & Banking
+    subcategory: Peer-to-Peer Transfers
+  - name: government_benefits
+    include: ["carbon rebate", "carbon tax credit", "gst credit", "oas", "cpp"]
+    exclude: []
+    category: Income
+    subcategory: Government Benefits & Rebates
+  - name: stock_etf_transactions
+    include: ["etf bought", "etf sold", "shares executed", "dividend distribution", "stock lending", "contribution executed", "non contribution withdrawal"]
+    exclude: []
+    category: Savings & Investing
+    subcategory: Stock Transactions
+  - name: amazon_shopping_kw
+    include: ["amzn mktp", "amazon marketplace"]
+    exclude: []
+    category: Shopping & Retail
+    subcategory: Online Shopping
+  - name: paypal_kw
+    include: ["paypal", "eft withdrawal to paypal"]
+    exclude: []
+    category: Financial & Banking
+    subcategory: Payment/Transfer Out
+  - name: shipping_kw
+    include: ["ups web", "ups cod", "shipping fee", "postage"]
+    exclude: []
+    category: Business Expenses
+    subcategory: Shipping & Postage
+  - name: wordpress_kw
+    include: ["wp heromammoth", "wp engine", "wordpress"]
+    exclude: []
+    category: Subscriptions & Software
+    subcategory: Domains & Hosting
+
+# Type rules (useful for card exports labeling)
+type_rules:
+  - name: bank_interest
+    include: ["interest"]
+    direction: inflow
+    category: Savings & Investing
+    subcategory: Interest Income
+  - name: bank_transfer
+    include: ["transfer", "payment", "e-transfer", "interac"]
+    category: Financial & Banking
+    subcategory: Payment/Transfer Out
+  - name: generic_deposits
+    include: ["deposit", "credit"]
+    direction: inflow
+    category: Financial & Banking
+    subcategory: Payment/Transfer In
+  - name: generic_withdrawals
+    include: ["withdrawal", "debit", "out"]
+    direction: outflow
+    category: Financial & Banking
+    subcategory: Payment/Transfer Out
+  - name: cheque_transactions
+    include: ["cheque"]
+    category: Financial & Banking
+    subcategory: Cheques
+  - name: eft_transfers
+    include: ["eft deposit", "eft withdrawal", "internet deposit", "internet withdrawal"]
+    category: Financial & Banking
+    subcategory: Payment/Transfer In
+  - name: interest_income
+    include: ["interest earned", "interest paid", "interest \\d"]
+    direction: inflow
+    category: Savings & Investing
+    subcategory: Interest Income
+  - name: credit_card_rewards
+    include: ["cash back", "rewards redemption", "points redemption"]
+    category: Income
+    subcategory: Reimbursements
+
+# Recurrence rules (post-detection labeling)
+recurrence_rules:
+  - name: monthly_subscriptions
+    cadence: monthly
+    min_occurrences: 3
+    category: Subscriptions & Software
+    subcategory: News & Magazines

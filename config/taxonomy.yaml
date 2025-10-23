@@ -1,0 +1,164 @@
+version: 1
+categories:
+  Income:
+    - Salary & Wages
+    - Bonuses & Commissions
+    - Government Benefits & Rebates
+    - Tax Refunds
+    - Reimbursements
+  Housing & Utilities:
+    - Rent/Mortgage
+    - Electricity
+    - Natural Gas
+    - Water & Sewer
+    - Internet
+    - Mobile Phone
+    - TV & Streaming Devices
+    - Home Insurance
+    - HOA/Condo Fees
+    - Laundry
+  Groceries & Household:
+    - Groceries (Supermarkets)
+    - Wholesale Clubs
+    - Convenience Stores
+    - Household Supplies
+    - Pharmacy (OTC)
+    - Butcher & Specialty Food
+    - Farmers Markets
+  Dining & Coffee:
+    - Fast Food
+    - Restaurants
+    - Bars & Pubs
+    - Coffee Shops & Cafes
+    - Delivery Platforms
+    - Bakeries & Desserts
+  Transportation:
+    - Public Transit
+    - Ride Hailing
+    - Taxi
+    - Gas & Fuel
+    - Parking
+    - Tolls
+    - Car Wash
+    - EV Charging
+    - Auto Service & Repair
+    - Auto Parts & Accessories
+  Health & Wellness:
+    - Prescriptions
+    - Dental
+    - Vision
+    - Medical Services & Labs
+    - Health Insurance
+    - Fitness & Gyms
+    - Physiotherapy & Chiropractic
+    - Mental Health
+    - Supplements & Vitamins
+  Insurance:
+    - Auto Insurance
+    - Home/Condo Insurance
+    - Renters Insurance
+    - Life Insurance
+    - Pet Insurance
+    - Travel Insurance
+  Subscriptions & Software:
+    - Video Streaming
+    - Music & Audio
+    - News & Magazines
+    - Cloud Storage
+    - Productivity/Creative Software
+    - Domains & Hosting
+    - Developer Tools
+  Entertainment & Leisure:
+    - Movies & Theaters
+    - Events & Tickets
+    - Gaming
+    - Books & Comics
+    - Hobbies
+    - Museums & Attractions
+    - Outdoor Recreation
+    - Ski Resorts & Winter Sports
+  Shopping & Retail:
+    - Online Shopping
+    - Electronics
+    - Home Improvement
+    - Furniture & Home Goods
+    - Apparel & Shoes
+    - General Retail
+    - Gifts & Flowers
+    - Thrift & Secondhand
+    - Office Supplies
+    - Baby & Kids
+    - Sports & Outdoors
+  Travel:
+    - Flights
+    - Lodging & Hotels
+    - Short-term Rentals
+    - Car Rental
+    - Travel Agencies
+    - Vacation Packages
+    - Baggage & Seat Fees
+    - Airport & Lounges
+  Kids & Education:
+    - Tuition & School Fees
+    - Childcare & Daycare
+    - Lessons & Activities
+    - Educational Supplies
+    - Camps
+  Pets:
+    - Pet Food
+    - Vet Services
+    - Grooming
+    - Pet Supplies
+  Personal Care:
+    - Hair & Beauty
+    - Cosmetics & Skincare
+    - Spa & Wellness
+    - Personal Hygiene
+  Financial & Banking:
+    - Bank Fees
+    - Interest & Finance Charges
+    - Foreign Transaction Fees
+    - ATM Fees
+    - Payment/Transfer Out
+    - Payment/Transfer In
+    - Cheques
+    - Wire Transfers
+    - Credit Card Payments
+    - Line of Credit Payments
+    - Loan Payments
+    - Loan Advances
+    - Peer-to-Peer Transfers
+  Taxes & Government:
+    - Income Tax
+    - Property Tax
+    - Sales/GST/HST
+    - Licenses & Registrations
+    - Fines & Tickets
+  Savings & Investing:
+    - Brokerage Contributions
+    - TFSA/RRSP/RESP Contributions
+    - Brokerage Fees
+    - Dividends
+    - Interest Income
+    - Crypto
+    - Stock Transactions
+    - ETF Transactions
+    - Investment Withdrawals
+  Donations & Gifts:
+    - Charitable Donations
+    - Gifts Given
+  Business Expenses:
+    - Work Travel
+    - Software & Tools
+    - Client Meals
+    - Education & Conferences
+    - Shipping & Postage
+  Home & Services:
+    - Home Repairs
+    - Cleaning Services
+    - Contractors
+    - Landscaping & Snow Removal
+    - Professional Services
+    - Coaching & Consulting
+  Miscellaneous:
+    - Other
